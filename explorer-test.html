@@ -1,0 +1,51 @@
+<!doctype html>
+<meta charset="utf-8">
+<div class="workspace-leaf-content" data-type="file-explorer">
+  <div class="nav-folder-title" data-path="Books">
+    <span class="collapse-icon"><svg><path id="arrow"></path></svg></span>
+    <span class="nav-folder-title-content"><span id="label">Books</span><input id="edit"></span>
+  </div>
+  <div id="note" class="nav-file-title">Note</div>
+</div>
+<output>Running</output>
+<script>var module = {};</script>
+<script src="mock.cjs"></script>
+<script>const require = () => module.exportsMock; module.exportsMock = module.exports;</script>
+<script src="main.js"></script>
+<script>
+const plugin = new module.exports.default();
+const folder = new TFolder("Books", new TFolder("Vault"));
+let opened, native, pinned = false;
+plugin.app = {
+    vault: { getAbstractFileByPath: path => path === "Books" ? folder : null },
+    workspace: { getLeaf: mode => ({
+        getViewState: () => ({ pinned }),
+        setViewState: state => { opened = [mode, state.state.path]; }
+    }) }
+};
+plugin.onload();
+document.addEventListener("click", () => native = true);
+function check(id, options, expected) {
+    opened = undefined;
+    native = false;
+    const event = new MouseEvent("click", { bubbles: true, cancelable: true, ...options });
+    document.getElementById(id).dispatchEvent(event);
+    const passThrough = expected === undefined;
+    if (native !== passThrough || event.defaultPrevented === passThrough ||
+        (!passThrough && (opened?.[0] !== expected || opened[1] !== "Books")) ||
+        (passThrough && opened)) throw Error(id + JSON.stringify(options));
+}
+check("label", {}, false);
+check("label", {ctrlKey:true}, "tab");
+check("label", {metaKey:true}, "tab");
+for (const id of ["arrow","note","edit"]) check(id, {});
+for (const options of [{shiftKey:true},{altKey:true},{button:1},{button:2}]) check("label", options);
+pinned = true;
+check("label", {}, "tab");
+document.querySelector(".nav-folder-title").dataset.path = "missing";
+check("label", {});
+document.querySelector(".nav-folder-title").dataset.path = "Books";
+document.querySelector(".workspace-leaf-content").dataset.type = "other";
+check("label", {});
+document.querySelector("output").textContent = "Passed";
+</script>

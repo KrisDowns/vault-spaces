@@ -12,6 +12,7 @@ import { TFolder, TFile } from "./mock.cjs";
 const VaultSpaces = (await import("./main.js")).default.default;
 hooks.deregister();
 
+globalThis.document = new EventTarget();
 async function setup(active = false) {
     const root = new TFolder("Vault");
     const folder = new TFolder("Books", root);

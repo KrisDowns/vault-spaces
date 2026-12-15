@@ -11,7 +11,7 @@ class TFile {
         parent.children.push(this);
     }
 }
-class Element {
+class MockElement {
     buttons = {};
     empty() { this.buttons = {}; }
     createSpan() {}
@@ -21,12 +21,13 @@ class Element {
     }
 }
 class ItemView {
-    contentEl = new Element();
+    contentEl = new MockElement();
     constructor(leaf) { this.leaf = leaf; this.app = leaf.app; }
     registerEvent() {}
     async setState() {}
 }
 class Plugin {
+    registerDomEvent(target, type, fn, options) { target.addEventListener(type, fn, options); }
     registerView(type, factory) { this.factory = factory; }
     addCommand(command) { this.open = command.callback; }
 }

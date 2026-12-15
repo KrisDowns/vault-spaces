@@ -2,13 +2,13 @@
 
 A lightweight, local-first Obsidian navigation and personalization plugin.
 
-A local folder browser for Obsidian. Version 0.1.0 is a personal test build.
+A local folder browser for Obsidian. Version 0.2.0 is a personal test build.
 
 ## Install and use
 
-Extract vault-spaces.zip into your test vault’s .obsidian/plugins/ directory. Check that vault-spaces/main.js and vault-spaces/manifest.json sit together. Restart Obsidian and enable Vault Spaces under Settings → Community plugins.
+Use the compiled archive, since GitHub’s source ZIP omits main.js. Extract vault-spaces-0.2.0.zip into your test vault’s .obsidian/plugins/ directory. Check that vault-spaces/main.js and vault-spaces/manifest.json sit together. Restart Obsidian and enable Vault Spaces under Settings → Community plugins.
 
-Run **Vault Spaces: Open folder dashboard** from the command palette. A new tab starts at the active file’s parent or the vault root. Use the ancestor buttons to go up, folders to drill down and note buttons to open a separate tab. Explorer clicks are unchanged. Folder notes appear as ordinary notes.
+Run **Vault Spaces: Open folder dashboard** from the command palette. A new tab starts at the active file’s parent or the vault root. Use the ancestor buttons to go up, folders to drill down and note buttons to open a separate tab. Click a folder name in the main File Explorer to reuse the active tab. Ctrl or Cmd opens a new tab. Pinned tabs are protected. Use the arrow to expand or collapse. Folder notes appear as ordinary notes.
 
 ## Development
 
@@ -21,3 +21,6 @@ Use Node 24 and npm. Run `npm ci` then `npm test` to type-check, bundle and test
 - Create, move, rename and delete children and ancestors. Verify the displayed folder follows moves or returns to root on deletion.
 - Restart with a dashboard open. Check restored paths. Disable and re-enable the plugin and check for duplicate commands or console errors.
 - Check responsiveness during bulk imports. The declared 1.6.0 minimum is provisional.
+- Click folder names, arrows and notes separately. Check Ctrl/Cmd, pinned tabs, rename, drag and context menus. Disable the plugin and verify normal clicks return.
+
+After building, open explorer-test.html in Chromium and check for “Passed” below the sample tree. This tests synthetic markup only.
