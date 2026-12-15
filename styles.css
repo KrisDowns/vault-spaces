@@ -1,0 +1,85 @@
+.vs-dashboard {
+    --vs-border: var(--background-modifier-border);
+    --vs-gap: 10px;
+    --vs-card-width: 13rem;
+    container-type: inline-size;
+    overflow-y: auto;
+}
+.vs-dashboard .vs-page {
+    max-width: 1024px;
+    margin: auto;
+    padding: clamp(8px, 4cqi, 40px) 3cqi 48px;
+    overflow-wrap: anywhere;
+    color: var(--text-normal);
+}
+.vs-dashboard button {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    color: inherit;
+    font: inherit;
+    height: auto;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: 0;
+}
+.vs-dashboard button:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 2px; }
+.vs-dashboard svg { display: block; width: 18px; height: 18px; }
+.vs-dashboard nav, .vs-dashboard .vs-heading, .vs-dashboard h3 {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.vs-dashboard nav { color: var(--text-muted); font-size: .86em; }
+.vs-dashboard nav svg { width: 13px; color: var(--text-faint); }
+.vs-dashboard nav button { padding-block: 5px; }
+.vs-dashboard nav button:hover { color: var(--text-accent); text-decoration: underline; }
+.vs-dashboard .vs-heading { margin-top: 14px; justify-content: space-between; }
+.vs-dashboard h2 { margin: 0; font-size: 1.8em; letter-spacing: -.025em; flex: 1 1 8em; color: inherit; }
+.vs-dashboard .vs-switch { display: flex; padding: 3px; border-radius: 10px; background: var(--background-secondary); }
+.vs-dashboard .vs-switch button { padding: 8px 10px; border-radius: 7px; color: var(--text-muted); }
+.vs-dashboard .vs-switch button[aria-pressed=true] {
+    color: var(--text-accent);
+    background: var(--background-primary);
+    box-shadow: 0 0 0 1px var(--vs-border);
+}
+.vs-dashboard h3 { font-size: 1em; font-weight: 600; margin: 30px 0 12px; color: inherit; }
+.vs-dashboard h3 span { font-weight: 500; font-size: .8em; color: var(--text-muted); padding: 2px 7px; border-radius: 12px; background: var(--background-secondary); }
+.vs-dashboard .vs-items { display: grid; grid-template-columns: minmax(0, 1fr); }
+.vs-dashboard .vs-items button {
+    gap: 12px;
+    justify-content: flex-start;
+    text-align: start;
+    padding: 9px 8px;
+    line-height: 1.4;
+    min-height: 40px;
+    border-radius: 7px;
+}
+.vs-dashboard .vs-folder { color: var(--text-accent); }
+.vs-dashboard .vs-note { color: var(--text-muted); }
+.vs-dashboard[data-vs-layout=cards] .vs-items {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--vs-card-width)), 1fr));
+    gap: var(--vs-gap);
+}
+.vs-dashboard[data-vs-layout=cards] .vs-items button {
+    border: 1px solid var(--vs-border);
+    background: var(--background-secondary);
+    padding: 16px;
+    min-height: 94px;
+    flex-direction: column;
+    align-items: flex-start;
+    border-radius: 12px;
+    font-weight: 500;
+}
+.vs-dashboard[data-vs-layout=cards] .vs-items svg { width: 23px; height: 23px; }
+.vs-dashboard .vs-page .vs-items button:hover, .vs-dashboard .vs-switch button:hover {
+    background: var(--background-modifier-hover);
+    border-color: var(--interactive-accent);
+}
+.vs-dashboard .vs-empty { margin-top: 28px; text-align: center; padding: 32px 12px; border: 1px dashed var(--vs-border); border-radius: 12px; color: var(--text-muted); }
+.vs-dashboard .vs-empty svg { margin: auto; width: 30px; height: 30px; }

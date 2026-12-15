@@ -9,3 +9,7 @@ Render only direct children, grouped by type and alphabetized on copies. View-sc
 ## File Explorer integration
 
 The public API lacks a cancellable folder label hook. src/explorer.ts isolates the undocumented File Explorer leaf type, title and content CSS classes and data-path attribute. A lifecycle-managed capture listener on the main document handles primary clicks on recognized labels only after resolving a TFolder. Other windows, unrecognized markup and stale paths retain native behavior. The command remains independent. Verify selectors and event order after host upgrades. No private methods are patched.
+
+## Layout
+
+One DOM tree supports both layouts. Scoped styles.css uses theme variables and an auto-fill grid. Changing layout updates the data attribute and pressed states across loaded views without rebuilding buttons. Plugin loadData/saveData persists the choice. Icons come from Obsidian setIcon.

@@ -23,7 +23,7 @@ plugin.app = {
         setViewState: state => { opened = [mode, state.state.path]; }
     }) }
 };
-plugin.onload();
+(async () => { await plugin.onload();
 document.addEventListener("click", () => native = true);
 function check(id, options, expected) {
     opened = undefined;
@@ -48,4 +48,5 @@ document.querySelector(".nav-folder-title").dataset.path = "Books";
 document.querySelector(".workspace-leaf-content").dataset.type = "other";
 check("label", {});
 document.querySelector("output").textContent = "Passed";
+})();
 </script>

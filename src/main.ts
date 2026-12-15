@@ -1,10 +1,13 @@
 import { Notice, Plugin, type TFolder } from "obsidian";
-import { Dashboard, VIEW } from "./dashboard";
+import { Dashboard, VIEW, type Layout } from "./dashboard";
 import { clickedFolder } from "./explorer";
 
 export default class VaultSpaces extends Plugin {
-    onload() {
-        this.registerView(VIEW, leaf => new Dashboard(leaf));
+    layout: Layout = "cards";
+
+    async onload() {
+        if ((await this.loadData())?.layout === "list") this.layout = "list";
+        this.registerView(VIEW, leaf => new Dashboard(leaf, this));
         this.addCommand({
             id: "open-dashboard",
             name: "Open folder dashboard",
@@ -20,6 +23,18 @@ export default class VaultSpaces extends Plugin {
             event.stopPropagation();
             void this.openFolder(folder, event.ctrlKey || event.metaKey);
         }, { capture: true });
+    }
+
+    async chooseLayout(layout: Layout) {
+        this.layout = layout;
+        for (const leaf of this.app.workspace.getLeavesOfType(VIEW)) {
+            if (leaf.view instanceof Dashboard) leaf.view.applyLayout();
+        }
+        try {
+            await this.saveData({ layout });
+        } catch {
+            new Notice("Vault Spaces could not save the layout preference.");
+        }
     }
 
     private async openFolder(folder: TFolder, newTab: boolean) {

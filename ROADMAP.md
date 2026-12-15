@@ -5,7 +5,7 @@
 - [x] Command-driven custom view, immediate folder and Markdown lists, breadcrumbs, live refresh and empty folders without placeholder files.
 - [ ] Validate desktop and mobile behavior in Obsidian.
 - [x] Folder label click integration preserving disclosure arrows.
-- [ ] Card layout and layout switching.
+- [x] Card layout and layout switching.
 - [ ] Show existing Markdown folder notes alongside contents automatically without inserted blocks.
 
 ## Later · Unstarted

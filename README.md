@@ -2,17 +2,19 @@
 
 A lightweight, local-first Obsidian navigation and personalization plugin.
 
-A local folder browser for Obsidian. Version 0.2.0 is a personal test build.
+A local folder browser for Obsidian. Version 0.3.0 is a personal test build.
 
 ## Install and use
 
-Use the compiled archive, since GitHub’s source ZIP omits main.js. Extract vault-spaces-0.2.0.zip into your test vault’s .obsidian/plugins/ directory. Check that vault-spaces/main.js and vault-spaces/manifest.json sit together. Restart Obsidian and enable Vault Spaces under Settings → Community plugins.
+Use the compiled archive, since GitHub’s source ZIP omits main.js. Extract vault-spaces-0.3.0.zip into your test vault’s .obsidian/plugins/ directory. Check that main.js, manifest.json and styles.css sit together. Restart Obsidian and enable Vault Spaces under Settings → Community plugins.
 
 Run **Vault Spaces: Open folder dashboard** from the command palette. A new tab starts at the active file’s parent or the vault root. Use the ancestor buttons to go up, folders to drill down and note buttons to open a separate tab. Click a folder name in the main File Explorer to reuse the active tab. Ctrl or Cmd opens a new tab. Pinned tabs are protected. Use the arrow to expand or collapse. Folder notes appear as ordinary notes.
 
+Use the grid and list buttons beside the title to switch all dashboards. Cards are the default. The plugin remembers your choice in its own data.json. Keep that file when updating. Note labels omit the Markdown extension.
+
 ## Development
 
-Use Node 24 and npm. Run `npm ci` then `npm test` to type-check, bundle and test against a mock host. For a build alone run `npm run build`. Copy main.js and manifest.json into the plugin directory and reload the plugin after changes.
+Use Node 24 and npm. Run `npm ci` then `npm test` to type-check, bundle and test against a mock host. For a build alone run `npm run build`. Copy main.js, manifest.json and styles.css into the plugin directory and reload the plugin after changes.
 
 ## Manual acceptance checks
 
