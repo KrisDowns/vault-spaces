@@ -1,0 +1,9 @@
+{
+  "id": "vault-spaces",
+  "name": "Vault Spaces",
+  "version": "0.1.0",
+  "minAppVersion": "1.6.0",
+  "description": "Browse folders and Markdown notes in a local dashboard.",
+  "author": "Vault Spaces contributors",
+  "isDesktopOnly": false
+}
